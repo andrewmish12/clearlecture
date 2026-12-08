@@ -242,6 +242,24 @@ button.primary { flex: 1 1 100%; }
 .sess-actions > * { flex: 1; }
 .btn-group button { flex: 1; }
 }
+/* ---- Header buttons, settings panel, clearer buttons ---- */
+.hdr-btn { min-height: 36px; padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.08); color: #fff; font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.hdr-btn:hover:not(:disabled) { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.35); }
+.hdr-btn.on { background: var(--teal); color: #04302B; border-color: transparent; }
+details#settingsPanel { position: fixed; top: calc(60px + env(safe-area-inset-top)); right: 12px; width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 80px); z-index: 30; border: 1px solid var(--border2); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.35); display: none; }
+details#settingsPanel[open] { display: block; }
+details#settingsPanel summary { position: sticky; top: 0; z-index: 1; background: var(--panel); border-bottom: 1px solid var(--border); padding: 14px 18px; font-size: 13px; color: var(--text); justify-content: space-between; }
+details#settingsPanel summary::before { content: none; }
+details#settingsPanel summary::after { content: "✕ Close"; font-family: inherit; letter-spacing: 0; text-transform: none; color: var(--muted); }
+details#settingsPanel .settings { padding-top: 14px; }
+.sm { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+.sess-actions .ghost { border-color: var(--border2); background: var(--btn); color: var(--text); }
+.sess-actions .ghost.danger { color: var(--danger); }
+.btn-group { border-color: color-mix(in srgb, var(--teal) 45%, var(--border)); }
+.btn-group button { color: var(--teal-ink); }
+#replayBtn { border-color: var(--border2); font-weight: 600; }
+.pick { border-color: var(--border2); }
+button:disabled { opacity: .5; }
 </style>
 </head>
 <body>
@@ -262,7 +280,8 @@ button.primary { flex: 1 1 100%; }
 <div class="hdr-right">
 <span class="course-chip" id="courseChip" hidden></span>
 <div class="status" id="status"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="statusText">Not listening</span></div>
-<button class="icon-btn" id="themeBtn" aria-label="Switch light or dark mode" title="Light / dark">&#9681;</button>
+<button class="hdr-btn" id="themeBtn" aria-label="Switch light or dark mode">&#9790; Dark</button>
+<button class="hdr-btn" id="settingsBtn" aria-label="Open settings">&#9881; Settings</button>
 </div>
 </header>
 
@@ -1283,8 +1302,17 @@ In 2-4 short, plain-English sentences, explain what the professor most likely me
   $('themeBtn').onclick = () => {
     const now = document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     const next = now === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next; store.set('cl_theme', next);
+    document.documentElement.dataset.theme = next; store.set('cl_theme', next); syncThemeBtn();
   };
+  function syncThemeBtn() {
+    const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    $('themeBtn').innerHTML = dark ? '&#9728; Light' : '&#9790; Dark';
+  }
+  syncThemeBtn();
+  const sp = $('settingsPanel');
+  $('settingsBtn').onclick = () => { sp.open = !sp.open; };
+  sp.addEventListener('toggle', () => $('settingsBtn').classList.toggle('on', sp.open));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sp.open) sp.open = false; });
   const boot = sessions.find(s => !s.lines.length) || newSession();
   if (auCourse) {
     boot.course = auCourse;
