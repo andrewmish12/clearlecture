@@ -1206,7 +1206,7 @@ In 2-4 short, plain-English sentences, explain what the professor most likely me
 <script>
 // Usage tracker (same endpoint as the portfolio). Skips Andrew: ?ref=andrew here or on the portfolio sets am_skip on this origin.
 (function(){
-var EP='https://script.google.com/macros/s/AKfycbxcPo8eeXoKq7z_eFuxh8H2ztD0Uw-StdVecJKjhIJnc-S9vvM1ctE3_5L66Tela_tbvw/exec';
+var EP='https://script.google.com/macros/s/AKfycbwFd7IzQTogHmHaFKO5jQFfePQNDuxo5e-rb7LZCcPuka4HRmbVYS5CIPWYLmva-IyRCA/exec';
 try{ if(new URLSearchParams(location.search).get('ref')==='andrew') localStorage.setItem('am_skip','1'); if(localStorage.getItem('am_skip')==='1') return; }catch(e){}
 var vid='';try{vid=localStorage.getItem('am_vid');if(!vid){vid=Math.random().toString(36).slice(2,10);localStorage.setItem('am_vid',vid)}}catch(e){}
 var d=JSON.stringify({page:'ClearLecture (app)',ref:'',referrer:document.referrer,ua:navigator.userAgent,vid:vid,sid:Math.random().toString(36).slice(2,10),pid:Math.random().toString(36).slice(2,12)});
