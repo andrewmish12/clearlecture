@@ -1194,6 +1194,7 @@ In 2-4 short, plain-English sentences, explain what the professor most likely me
   const boot = sessions.find(s => !s.lines.length) || newSession();
   if (auCourse) {
     boot.course = auCourse;
+    boot.created = boot.updated = new Date().toISOString(); // reused empty lecture: date it today
     boot.title = (auCourse.code || auCourse.name || 'Lecture') + ', ' + new Date(boot.created).toLocaleDateString([], { month: 'short', day: 'numeric' });
     boot._auto = boot.title;
     saveHash(); // drop the AU Grades bits from the address bar
