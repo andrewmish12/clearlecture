@@ -260,6 +260,43 @@ details#settingsPanel .settings { padding-top: 14px; }
 #replayBtn { border-color: var(--border2); font-weight: 600; }
 .pick { border-color: var(--border2); }
 button:disabled { opacity: .5; }
+/* ---- Phone layout ---- */
+.hdr-btn .ic { font-size: 15px; line-height: 1; }
+@media (max-width: 600px) {
+header { padding: 8px 12px; padding-top: calc(8px + env(safe-area-inset-top)); gap: 8px; }
+.brand { gap: 6px; }
+.brand svg { width: 26px; height: 26px; }
+.brand h1 { font-size: 15px; }
+.hdr-right { gap: 6px; flex: none; }
+.status { padding: 8px 9px; }
+.status #statusText { display: none; }
+.hdr-btn { min-height: 36px; width: 38px; padding: 0; justify-content: center; }
+.hdr-btn .lbl { display: none; }
+.sess-head { padding: 10px 14px; gap: 8px; }
+#sessTitle { font-size: 16px; }
+.sess-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.sess-actions > * { flex: none; }
+.btn-group { grid-column: 1 / -1; display: flex; }
+.btn-group button { flex: 1; }
+#sendAuBtn { grid-column: 1 / -1; }
+.sess-actions .sm { min-height: 42px; padding: 6px 8px; }
+.bar { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+.bar-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+button.primary { grid-column: 1 / -1; min-height: 54px; font-size: 17px; }
+.bar-group { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
+.pick { min-width: 0; padding: 0 2px 0 10px; min-height: 44px; }
+.pick select { min-width: 0; flex: 1; }
+#replayBtn { grid-column: 1 / -1; min-height: 42px; }
+.bar-toggles { grid-column: 1 / -1; width: auto; justify-content: space-between; gap: 8px; }
+.toggle { font-size: 13px; }
+details#settingsPanel { top: 0; right: 0; left: 0; bottom: 0; width: 100%; max-height: none; height: 100%; border-radius: 0; border: 0; }
+details#settingsPanel summary { padding-top: calc(14px + env(safe-area-inset-top)); }
+.settings { padding: 12px 12px 24px; }
+#captions { padding: 14px 14px 8px; }
+.empty { margin-top: 3vh; }
+.empty h2 { font-size: 22px; }
+.steps { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
@@ -280,8 +317,8 @@ button:disabled { opacity: .5; }
 <div class="hdr-right">
 <span class="course-chip" id="courseChip" hidden></span>
 <div class="status" id="status"><span class="bars"><i></i><i></i><i></i><i></i></span><span id="statusText">Not listening</span></div>
-<button class="hdr-btn" id="themeBtn" aria-label="Switch light or dark mode">&#9790; Dark</button>
-<button class="hdr-btn" id="settingsBtn" aria-label="Open settings">&#9881; Settings</button>
+<button class="hdr-btn" id="themeBtn" aria-label="Switch light or dark mode"><span class="ic">&#9790;</span><span class="lbl">Dark</span></button>
+<button class="hdr-btn" id="settingsBtn" aria-label="Open settings"><span class="ic">&#9881;</span><span class="lbl">Settings</span></button>
 </div>
 </header>
 
@@ -1306,7 +1343,7 @@ In 2-4 short, plain-English sentences, explain what the professor most likely me
   };
   function syncThemeBtn() {
     const dark = (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
-    $('themeBtn').innerHTML = dark ? '&#9728; Light' : '&#9790; Dark';
+    $('themeBtn').innerHTML = dark ? '<span class="ic">&#9728;</span><span class="lbl">Light</span>' : '<span class="ic">&#9790;</span><span class="lbl">Dark</span>';
   }
   syncThemeBtn();
   const sp = $('settingsPanel');
